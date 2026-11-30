@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Event Planner</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Event Planner</h1>
+      <nav>
+        <button
+          type="button"
+          id="nav-dashboard"
+          onclick="showPage('dashboard')"
+        >
+          Dashboard
+        </button>
+        <button type="button" id="nav-events" onclick="showPage('events')">
+          Events
+        </button>
+        <button type="button" id="nav-form" onclick="openAddForm()">
+          Add Event
+        </button>
+      </nav>
+    </header>
+
+    <!-- Success and error messages appear here -->
+    <div id="message" role="status"></div>
+
+    <main>
+      <!-- Page 1: Dashboard (summary view) -->
+      <section id="page-dashboard" class="page">
+        <h2>Dashboard</h2>
+        <div id="stats" class="stats"></div>
+
+        <div class="two-columns">
+          <div class="box">
+            <h3>Upcoming Events</h3>
+            <ul id="upcoming-list"></ul>
+          </div>
+          <div class="box">
+            <h3>Events by Category</h3>
+            <ul id="category-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Page 2: List of events with search and filters -->
+      <section id="page-events" class="page">
+        <h2>Events</h2>
+
+        <div class="filters">
+          <input
+            type="text"
+            id="search"
+            placeholder="Search by name or venue"
+            aria-label="Search by name or venue"
+          />
+          <select id="filter-category" aria-label="Filter by category">
+            <option value="All">All categories</option>
+            <option>Conference</option>
+            <option>Workshop</option>
+            <option>Wedding</option>
+            <option>Birthday</option>
+            <option>Cultural</option>
+            <option>Other</option>
+          </select>
+          <select id="filter-status" aria-label="Filter by status">
+            <option value="All">All statuses</option>
+            <option>Planned</option>
+            <option>Ongoing</option>
+            <option>Completed</option>
+            <option>Cancelled</option>
+          </select>
+        </div>
+
+        <div id="event-list" class="event-list"></div>
+      </section>
+
+      <!-- Page 3: Form to add or update an event -->
+      <section id="page-form" class="page">
+        <h2 id="form-title">Add Event</h2>
+
+        <form id="event-form" class="box" novalidate>
+          <label for="name">Event name *</label>
+          <input type="text" id="name" maxlength="60" />
+          <small class="error" id="name-error"></small>
+
+          <label for="category">Category *</label>
+          <select id="category">
+            <option value="">-- Select --</option>
+            <option>Conference</option>
+            <option>Workshop</option>
+            <option>Wedding</option>
+            <option>Birthday</option>
+            <option>Cultural</option>
+            <option>Other</option>
+          </select>
+          <small class="error" id="category-error"></small>
+
+          <label for="date">Date *</label>
+          <input type="date" id="date" />
+          <small class="error" id="date-error"></small>
+
+          <label for="venue">Venue *</label>
+          <input type="text" id="venue" maxlength="80" />
+          <small class="error" id="venue-error"></small>
+
+          <label for="guests">Number of guests *</label>
+          <input type="number" id="guests" min="1" />
+          <small class="error" id="guests-error"></small>
+
+          <label for="budget">Budget in ₹ *</label>
+          <input type="number" id="budget" min="0" />
+          <small class="error" id="budget-error"></small>
+
+          <label for="spent">Amount spent in ₹ *</label>
+          <input type="number" id="spent" min="0" value="0" />
+          <small class="error" id="spent-error"></small>
+
+          <label for="status">Status</label>
+          <select id="status">
+            <option>Planned</option>
+            <option>Ongoing</option>
+            <option>Completed</option>
+            <option>Cancelled</option>
+          </select>
+
+          <div class="form-buttons">
+            <button type="submit" class="primary" id="save-button">
+              Save Event
+            </button>
+            <button type="button" onclick="showPage('events')">Cancel</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
